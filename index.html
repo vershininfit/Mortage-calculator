@@ -6,14 +6,16 @@
 <title>Ипотечный калькулятор</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
 <style>
-:root{--bg:#f6f2ed;--surface:#fff;--ink:#1b1511;--muted:#8c8178;--line:#eee7df;--fill:#f6f1ea;--track:#e9e1d8;--red:#ff4a2b;--orange:#ff8a1f;--yellow:#ffc23d;--g:linear-gradient(90deg,#ff4a2b,#ff8a1f 60%,#ffc23d);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f6f2ed;--surface:#fff;--ink:#1b1511;--muted:#8c8178;--line:#eee7df;--fill:#f6f1ea;--track:#e9e1d8;--red:#ff4a2b;--orange:#ff8a1f;--yellow:#ffc23d;--g:linear-gradient(90deg,#ff4a2b,#ff8a1f 60%,#ffc23d);color-scheme:light;--v:clamp(0px,calc((100vh - 660px)*.035),8px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports(height:100dvh){:root{--v:clamp(0px,calc((100dvh - 660px)*.035),8px)}}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;color:var(--ink);font:400 14px/1.4 Inter,"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;background:radial-gradient(900px 420px at 85% -8%,rgba(255,138,31,.3),transparent 62%),radial-gradient(620px 320px at -5% 0,rgba(255,74,43,.14),transparent 62%),var(--bg)}
-.wrap{max-width:500px;margin:0 auto;padding:12px 14px 10px}
-h1{font-size:23px;font-weight:300;letter-spacing:-.04em;line-height:1.1;margin:0 0 8px;white-space:nowrap}
-.card{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(60,30,10,.05),0 14px 40px rgba(120,60,10,.08)}
-.field{margin-bottom:5px}
+body{margin:0;color:var(--ink);font:400 14px/1.4 Inter,"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;background:radial-gradient(900px 420px at 85% -8%,rgba(255,138,31,.3),transparent 62%),radial-gradient(620px 320px at -5% 0,rgba(255,74,43,.14),transparent 62%),var(--bg)}
+.wrap{max-width:500px;margin:0 auto;padding:calc(12px + var(--v)) 14px calc(10px + var(--v));display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@supports(height:100dvh){.wrap{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+h1{font-size:23px;font-weight:300;letter-spacing:-.04em;line-height:1.1;margin:0 0 calc(8px + var(--v)*.6);white-space:nowrap}
+.card{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:calc(10px + var(--v)) 14px;margin-bottom:calc(8px + var(--v)*.7);box-shadow:0 1px 2px rgba(60,30,10,.05),0 14px 40px rgba(120,60,10,.08)}
+.field{margin-bottom:calc(5px + var(--v)*.8)}
 .field:last-child{margin-bottom:0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pair .field{margin-bottom:0}
@@ -63,19 +65,20 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
 .pay small{font-size:14px;color:var(--muted);letter-spacing:-.01em;margin-left:6px}
 .bar{height:5px;border-radius:6px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--g);border-radius:6px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-.bcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:3px 0 7px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:7px}
+.bcap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:calc(3px + var(--v)*.3) 0 calc(7px + var(--v)*.5)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:calc(7px + var(--v)*.5)}
 .three b{display:block;font-size:13.5px;font-weight:500;letter-spacing:-.03em;margin-top:1px;white-space:nowrap}
-.res{margin-top:0}
+.res{margin-top:0;display:flex;flex-direction:column;flex:1 1 auto}
+.cwrap{position:relative;flex:1 1 auto;min-height:104px;margin-top:2px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.chart{width:100%;height:auto;display:block;margin-top:2px}
+.chart{position:absolute;inset:0;width:100%;height:100%;display:block}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s cubic-bezier(.65,0,.35,1)}
 .draw.go{stroke-dashoffset:0}
 .fade{opacity:0;transition:opacity .7s 1.3s}
 .fade.go{opacity:1}
 .static *{transition:none!important}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-.tile{background:var(--fill);border-radius:14px;padding:6px 10px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:calc(6px + var(--v)*.6)}
+.tile{background:var(--fill);border-radius:14px;padding:calc(6px + var(--v)*.4) 10px;min-width:0}
 .tile.hl{background:var(--g);color:#fff}
 .tile.hl .lbl{color:#fff;opacity:.85}
 .tv{font-size:14px;font-weight:500;letter-spacing:-.03em;margin-top:1px;white-space:nowrap}
@@ -87,7 +90,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
 .pct:active,.pick:active{transform:scale(.96)}
 .pct:focus-within,.pick:focus-within{outline:2px solid var(--orange);outline-offset:2px}
 .pick span+span{opacity:.88}
-.sig{text-align:center;font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:6px;opacity:.8}
+.sig{text-align:center;font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:calc(var(--v)*.5);opacity:.8}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.draw{stroke-dashoffset:0}.fade{opacity:1}}
 </style>
 </head>
@@ -122,7 +125,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
 
   <section class="card res" id="res" aria-live="polite">
     <div class="lbl">Остаток долга по годам</div>
-    <svg class="chart" id="chart" viewBox="0 0 600 184" role="img" aria-label="График остатка долга"></svg>
+    <div class="cwrap" id="cwrap"><svg class="chart" id="chart" viewBox="0 0 600 184" role="img" aria-label="График остатка долга"></svg></div>
     <div class="tiles" id="tiles"></div>
   </section>
   <footer class="sig">by vershinin</footer>
@@ -131,7 +134,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
 <script>
 (function(){
   var DEF={price:8000000,down:1600000,rate:12,years:20,on:false,freq:'monthly',eAmount:10000,eMonth:1};
-  var S=Object.assign({},DEF),shown=false;
+  var S=Object.assign({},DEF),shown=false,lastBox={w:0,h:0};
   var $=function(id){return document.getElementById(id)};
   var nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
   var money=function(v){return nf.format(Math.round(v)).replace(/\u00a0/g,'\u202f')};
@@ -215,7 +218,8 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
   function results(animate){
     var c=calc(),E=c.E,n=c.n,base=c.base,ex=c.ex,P=E.loan;
     var saved=base.int-ex.int,dm=base.months-ex.months,early=c.has&&dm>0;
-    var W=600,H=184,B=H-40,T=8,h=B-T;
+    var cw=$('cwrap'),bw=cw.clientWidth||358,bh=cw.clientHeight||107;lastBox={w:bw,h:bh};
+    var W=600,H=clamp(Math.round(W*bh/bw),150,420),B=H-40,T=8,h=B-T;
     var x=function(i){return i/n*W},y=function(v){return B-v/P*h};
     var path=function(b){return b.map(function(v,i){return(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)}).join('')};
     var s='<defs><linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="0" x2="'+W+'" y1="0" y2="0"><stop offset="0" stop-color="#ff4a2b"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffc23d"/></linearGradient><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".24"/><stop offset="1" stop-color="#ffc23d" stop-opacity="0"/></linearGradient></defs>';
@@ -229,7 +233,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
     s+='<g class="fade"><circle cx="'+mx.toFixed(1)+'" cy="'+B+'" r="5.5" fill="#fff" stroke="#ff4a2b" stroke-width="3"/>';
     if(early){var lx=mx>=W/2?Math.min(W-2,mx+4):Math.max(2,mx-4);s+='<text x="'+lx.toFixed(1)+'" y="'+(B+16)+'" fill="#ff4a2b" font-size="12.5" font-weight="600" text-anchor="'+(mx>=W/2?'end':'start')+'">раньше на '+term(dm)+'</text>';}
     s+='</g>';
-    var svg=$('chart');
+    var svg=$('chart');svg.setAttribute('viewBox','0 0 '+W+' '+H);
     svg.classList.toggle('static',!animate);
     svg.innerHTML=s;
     void svg.getBoundingClientRect();
@@ -268,6 +272,7 @@ button{font:inherit;letter-spacing:inherit;cursor:pointer;border:0;color:var(--i
   $('yearsS').onchange=function(){S.years=parseInt(this.value,10);commit()};
   all();
   shown=true;results(true);
+  if(window.ResizeObserver){var raf=0;new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var c=$('cwrap');if(Math.abs(c.clientWidth-lastBox.w)>1||Math.abs(c.clientHeight-lastBox.h)>1)results(false)})}).observe($('cwrap'))}
 })();
 </script>
 </body>
